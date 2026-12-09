@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niveditha Venkatesh</title>
+<meta name="claude:search" content="A personal portfolio website for an engineering student who builds machine learning systems. Visitors scroll past a rotating 3D network of glowing nodes, a project gallery that slides sideways as they scroll, an experience timeline, skills and contact links. Deep blue design with sky-blue and pink light, like a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, calm
+   IDEA: a live model graph where a few nodes glow pink: the cases a model hands to a person
+   PICTURE: a 3D sphere of connected nodes that turns and drifts as you scroll
+   COLOUR and TYPE: deep sea #0a2540, sky #8fd3ff, white, signal pink #ff5c8a; Hanken Grotesk
+   LAYOUT: full-screen hero, figures strip, pinned sideways project gallery, timeline, skills, contact */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--ink:#f4f8fc;--mute:#a9c3da;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.2);--card:rgba(8,30,52,.78)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1200px 800px at 70% 10%,#0f3358,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:500}
+h2{font-size:clamp(32px,5vw,52px);font-weight:300;letter-spacing:-.01em}
+.band{position:relative;z-index:1;padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lead{color:var(--mute);max-width:62ch;margin:18px 0 0}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--sky),var(--pink));transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.on{background:rgba(6,26,46,.8);backdrop-filter:blur(12px);border-color:var(--line)}
+.logo{font-weight:700;text-decoration:none;font-size:19px}
+.logo span{color:var(--pink)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:600px){nav ul li:not(:last-child){display:none}}
+</style>
+<div class="bar" id="bar"></div>
+<nav id="nav"><a class="logo" href="#top">Nivev<span>.</span></a>
+<ul><li><a href="#work">Projects</a></li><li><a href="#exp">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<style>
+.hero{min-height:100svh;display:grid;align-content:center;padding-top:110px}
+.hero .in{width:100%}
+.hero .in>*{max-width:min(640px,100%)}
+.hero h1{font-size:clamp(52px,8.2vw,118px);font-weight:300;letter-spacing:-.03em;line-height:.92}
+.hero h1 b{font-weight:700}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.w>span{display:inline-block}
+.tag{font-size:clamp(21px,2.3vw,28px);line-height:1.3;margin:30px 0 0}
+.tag em{font-style:normal;color:var(--pink)}
+.sub{color:var(--mute);margin:14px 0 0;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--sky);text-decoration:none;font-weight:500;background:rgba(6,26,46,.4);transition:transform .25s,background .25s,color .25s;cursor:pointer;font:inherit;color:inherit}
+.btn:hover{transform:translateY(-2px);background:var(--sky);color:var(--deep)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.p:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.legend{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:40px;color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sky);margin-right:8px;box-shadow:0 0 12px var(--sky)}
+.dot.pk{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+</style>
+<header class="band hero" id="top"><div class="in">
+<h1><span class="w"><span>Niveditha</span></span><br><span class="w"><span><b>Venkatesh</b></span></span></h1>
+<p class="tag hi">I build machine learning systems that know when a <em>human</em> should make the call.</p>
+<p class="sub hi">Electronics and Computer Engineering student at VIT Chennai, graduating 2028. My work spans machine learning research, LLM and web apps, self-healing networks and low-power chip design.</p>
+<div class="cta hi"><a class="btn p" href="#work">See my projects</a><a class="btn" href="https://github.com/Niveditha1176">GitHub</a><a class="btn" href="https://linkedin.com/in/niveditha-v1176">LinkedIn</a></div>
+<div class="legend hi"><span><i class="dot"></i>Decided by the model</span><span><i class="dot pk"></i>Handed to a person</span></div>
+</div><span class="cue">Scroll</span></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.st{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(8px)}
+.st b{display:block;font-size:clamp(38px,4.4vw,52px);font-weight:300;line-height:1;color:var(--sky);white-space:nowrap}
+.st:nth-child(2) b{color:var(--pink)}
+.st span{display:block;margin-top:12px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in">
+<h2 class="rv">I don't stop at accuracy. I test what happens around the model.</h2>
+<p class="lead rv">In my credit-risk research I built checks that hand doubtful cases to a person, then tested whether those checks were stable and fair. I bring the same habit to everything else I build: a network controller that finds its own way around failures, web apps that show their workings, and a multiplier circuit measured down to the microwatt.</p>
+<div class="grid">
+<div class="st rv"><b data-n="8">8</b><span>machine learning models benchmarked over 10 data splits</span></div>
+<div class="st rv"><b data-n="0.804" data-d="3">0.804</b><span>best ROC-AUC in my credit-risk study</span></div>
+<div class="st rv"><b data-n="1.4" data-d="1" data-s=" s">1.4 s</b><span>slowest recovery after a network link failure, in testing</span></div>
+<div class="st rv"><b data-n="53.9" data-d="1" data-s="%">53.9%</b><span>less power than a standard multiplier, in simulation</span></div>
+</div></div></section>
+
+<style>
+.work{position:relative;z-index:1}
+.whead{padding-bottom:28px}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;max-width:calc(1240px + 10vw);margin:auto;padding:0 max(5vw,16px) clamp(56px,8vw,100px)}
+.h .hwrap{height:100vh;display:flex;align-items:center;overflow:hidden}
+.h .track{display:flex;width:max-content;max-width:none;margin:0;padding:0 max(5vw,16px);gap:30px;align-items:stretch}
+.h .card{width:min(540px,44vw)}
+.card ul{font-size:15px}
+.card{perspective:1000px}
+.ci{height:100%;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(500px 300px at var(--mx,50%) var(--my,0%),rgba(143,211,255,.14),transparent 60%),var(--card);backdrop-filter:blur(10px);transition:transform .2s ease-out,border-color .3s;transform-style:preserve-3d}
+.card:hover .ci{border-color:rgba(255,92,138,.6)}
+.kind{font-size:14px;color:var(--sky)}
+.card h3{font-size:clamp(24px,2.4vw,32px)}
+.card p{margin:0;color:var(--mute)}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sky)}
+.more{color:var(--pink);font-weight:500;text-decoration:none;font-size:15px}
+.more:hover{text-decoration:underline}
+.bars{display:grid;gap:5px;font-size:13px}
+.br{display:grid;grid-template-columns:72px minmax(0,1fr) 42px;gap:8px;align-items:center}
+.br i{display:block;height:9px;border-radius:9px;background:rgba(143,211,255,.55);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.br i.hi{background:var(--pink)}
+.vis .br i{width:var(--w)}
+.br b{font-weight:500;text-align:right}
+.note{font-size:13px;color:var(--mute)}
+.net{width:100%;height:auto;max-height:130px}
+.net line{stroke:rgba(143,211,255,.35);stroke-width:3;stroke-linecap:round}
+.net .on line{stroke:var(--pink);stroke-dasharray:6 8;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.net circle{fill:var(--deep);stroke:var(--sky);stroke-width:2}
+.net text{fill:var(--ink);font-size:11px;text-anchor:middle}
+.net .lb{fill:var(--mute)}
+@media (hover:none){.ci{transform:none!important}}
+</style>
+<section class="work" id="work">
+<div class="band whead"><div class="in"><h2 class="rv">Selected projects</h2><p class="lead rv">Seven things I built, from research to circuits. Keep scrolling to slide through them.</p></div></div>
+<div class="hwrap" id="hwrap"><div class="track" id="track"></div></div>
+</section>
+
+<style>
+.tl{list-style:none;margin:44px 0 0;padding:0 0 0 34px;position:relative;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.fill{position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--sky),var(--pink));transform-origin:50% 0;transform:scaleY(0)}
+.tl li{position:relative;padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(8px)}
+.tl li::before{content:"";position:absolute;left:-32px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid var(--pink)}
+.when{font-size:14px;color:var(--sky);white-space:nowrap}
+.tl h3{font-size:clamp(21px,2vw,26px);margin-top:6px}
+.org{color:var(--mute)}
+.tl ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15.5px}
+</style>
+<section class="band" id="exp"><div class="in">
+<h2 class="rv">Experience</h2>
+<ol class="tl" id="tl"><span class="fill" id="fill"></span>
+<li><span class="when">May 2026 – Jul 2026</span><h3>AI Analyst and Software Engineering Intern</h3><span class="org">Orion Innovation</span><ul><li>Reviewed live web sessions as the human check on a client's AI product; my reviews fed its training data.</li><li>Sorted its detections into true positives, false positives and false negatives to show where it failed.</li><li>Certified in Temenos T24 core banking and AI-augmented engineering.</li></ul></li>
+<li><span class="when">Present</span><h3>Operations and Technical Lead</h3><span class="org">180 Degrees Consulting, VIT Chennai</span><ul><li>Runs the club's operations and technical work.</li><li>Set up the recruitment tracker that takes candidates from application through group discussion and interview.</li></ul></li>
+<li><span class="when">Mar 2025 – present</span><h3>Member</h3><span class="org">Technocrats Robotics, Chennai</span><ul><li>Works with peers on robotics and computer vision problems.</li></ul></li>
+<li><span class="when">2024 – 2028</span><h3>B.Tech, Electronics and Computer Engineering</h3><span class="org">Vellore Institute of Technology, Chennai</span></li>
+</ol></div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.sg{padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(8px)}
+.sg h3{font-size:18px;color:var(--sky);margin-bottom:14px}
+.sg div{display:flex;flex-wrap:wrap;gap:8px}
+.sg span{padding:7px 14px;border-radius:999px;background:rgba(143,211,255,.1);font-size:15px}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="in">
+<h2 class="rv">Skills</h2>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.contact{text-align:center;padding-block:clamp(80px,12vw,160px)}
+.contact h2{font-size:clamp(36px,6vw,72px);max-width:16ch;margin:auto}
+.mail{display:inline-block;margin-top:26px;font-size:clamp(20px,3vw,32px);color:var(--pink);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline}
+.contact .cta{justify-content:center}
+#msg{min-height:1.6em;margin:14px 0 0;color:var(--mute);font-size:15px}
+footer{position:relative;z-index:1;text-align:center;padding:26px 16px 36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band contact" id="contact"><div class="in">
+<h2 class="rv">Looking for AI and ML internships for summer 2027</h2>
+<p class="lead rv" style="margin-inline:auto">If you're building something where a model has to be right, or know when it isn't, I'd love to talk.</p>
+<a class="mail rv" href="mailto:nivev2006@gmail.com">nivev2006@gmail.com</a>
+<div class="cta rv"><button class="btn p" id="copy" type="button">Copy email</button><a class="btn" href="https://linkedin.com/in/niveditha-v1176">LinkedIn</a><a class="btn" href="https://github.com/Niveditha1176">GitHub</a></div>
+<p id="msg" aria-live="polite"></p>
+</div></section>
+<footer>© 2026 Niveditha Venkatesh · Chennai, India</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- project data ---------- */
+const auc=[['TabPFN',.804],['TabICL',.793],['RF (mine)',.790],['RF tuned',.783],['LightGBM',.782],['XGBoost',.779],['LogReg',.778],['CatBoost',.774]];
+const credFig=`<div class="bars">${auc.map(([n,v],i)=>`<div class="br"><span>${n}</span><i class="${i?'':'hi'}" style="--w:${Math.round((v-.76)/.05*100)}%"></i><b>${v.toFixed(3)}</b></div>`).join('')}</div><span class="note">ROC-AUC, mean of 10 splits. Bars start at 0.76.</span>`;
+const nodes=[[30,60,'s1'],[130,18,'s2'],[130,102,'s3'],[230,60,'s4']];
+const netFig=`<svg class="net" viewBox="0 0 260 120" role="img" aria-label="Four switches; traffic moved from the busy top path to the free bottom path"><g><line x1="30" y1="60" x2="130" y2="18"/><line x1="130" y1="18" x2="230" y2="60"/></g><g class="on"><line x1="30" y1="60" x2="130" y2="102"/><line x1="130" y1="102" x2="230" y2="60"/></g>${nodes.map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4}">${t}</text>`).join('')}<text class="lb" x="80" y="22">92% load</text><text class="lb" x="182" y="112">rerouted</text></svg>`;
+const pw=[['Braun',11.98],['CMOS bypass',5.816],['GDI bypass',5.518]];
+const mulFig=`<div class="bars">${pw.map(([n,v],i)=>`<div class="br" style="grid-template-columns:92px minmax(0,1fr) 62px"><span>${n}</span><i class="${i==2?'hi':''}" style="--w:${Math.round(v/12*100)}%"></i><b>${v} µW</b></div>`).join('')}</div><span class="note">Average power in simulation. GDI bypass is our design.</span>`;
+const P=[
+{k:'Research · machine learning',t:'Explainable credit risk system',d:'My own research: a credit-decision system that explains every rejection and knows when to hand a case to a person, then a test of whether those hand-offs are fair.',f:credFig,pts:['Benchmarked 8 models, from logistic regression to tabular foundation models, on 1,000 applicants over 10 splits.','Built three gates that defer a case to a person: uncertain prediction, reliance on protected traits, or unstable reasons.','Resampling the training data alone changed the main reason behind a decision for 51–62% of applicants.','In all 8 models, the uncertainty gate sent under-25s to review 19–32 points more often.'],s:['Python','TabPFN','TabICL','scikit-learn','XGBoost','SHAP','Conformal prediction']},
+{k:'Computer networks · team of 2',t:'Self-healing network controller',d:'A software-defined network controller that watches every link and moves traffic off busy or broken paths by itself.',f:netFig,pts:['Discovers the network itself, measures every link every 2 s and routes each pair on the cheapest path.','Moved a 9.4 Mbit/s flow off a path at 92% load without dropping its speed.','Recovered from a link failure in 0.4–1.4 s across three runs, shown live in Grafana.','Found and fixed a broadcast storm that dropped every packet on the looped network.'],s:['Python','Ryu','OpenFlow 1.3','Mininet','Prometheus','Grafana']},
+{k:'Fintech web app',t:'Credi-AI',d:'A credit-scoring app built from scratch to put retail-banking risk models into practice.',pts:['Reads an uploaded spreadsheet and scores each borrower with logistic regression and Weight of Evidence.','Shows the model working step by step, so every score can be traced.','A stress-test slider shows how an inflation shock would drag scores down.'],s:['JavaScript','HTML5','CSS3'],l:'https://github.com/Niveditha1176/Credi-AI'},
+{k:'LLM app',t:'Mind Decoder',d:'An AI study tool that writes its own exam from whatever you are learning.',pts:['Generates multiple-choice and short-answer questions from any text or syllabus.','Built-in study timer splits revision into blocks and checks understanding after each.'],s:['Python','React','LLM APIs']},
+{k:'Computer vision',t:'Emotion detection',d:'A convolutional neural network that reads emotions from faces.',pts:['Classifies facial expressions from images and a live camera feed.','Tuned the network for accuracy on real-time video.'],s:['Python','TensorFlow','OpenCV']},
+{k:'Computer vision',t:'RecognoColor',d:'A computer vision tool for the chemistry lab.',pts:['Watches a reaction through a camera, isolates the liquid and logs every colour shift as it happens.','Replaces reading colour changes by eye with a timestamped record.'],s:['Python','OpenCV']},
+{k:'VLSI · team of 3',t:'Low-power 4-bit multiplier',d:'A column-bypass multiplier built on a full-swing hybrid GDI full adder, designed in Cadence Virtuoso.',f:mulFig,pts:['Built every cell at transistor level: GDI gates, a multiplexer and a full adder with restoring inverters.','Cut power 53.9% against a standard Braun multiplier, with a 35.4% lower power-delay product.'],s:['Cadence Virtuoso','GDI logic','CMOS']}
+];
+$('#track').innerHTML=P.map(p=>`<article class="card"><div class="ci"><span class="kind">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${p.f||''}${p.pts?`<ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>${p.l?`<a class="more" href="${p.l}">View the code on GitHub</a>`:''}</div></article>`).join('');
+
+const SK=[['Languages',['Python','JavaScript','SQL','C++','HTML5','CSS3']],['AI and ML',['scikit-learn','TensorFlow','OpenCV','XGBoost','SHAP','TabPFN','LLM APIs','Prompt engineering']],['Software and tools',['React','Streamlit','REST APIs','Git','GitHub','Linux','Jupyter','Prometheus','Grafana']],['Hardware and networks',['Cadence Virtuoso','Verilog (basic)','Ryu','OpenFlow','Mininet','Temenos T24']]];
+$('#sk').innerHTML=SK.map(([h,a])=>`<div class="sg rv"><h3>${h}</h3><div>${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- bars draw when their card is seen ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.35});
+$$('.card').forEach(c=>io.observe(c));
+
+/* ---------- card tilt ---------- */
+if(matchMedia('(hover:hover)').matches&&!RM)$$('.ci').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateZ(10px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('pointerleave',()=>{c.style.transform=''});
+});
+
+/* ---------- nav + copy ---------- */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+$('#copy').addEventListener('click',async()=>{const m=$('#msg');try{await navigator.clipboard.writeText('nivev2006@gmail.com');m.textContent='Email copied.'}catch(e){m.textContent='Copying is blocked here. The address is nivev2006@gmail.com.'}});
+
+/* ---------- 3D scene ---------- */
+const intro={v:RM?1:0},mouse={x:0,y:0};
+if(window.THREE){try{
+  const cv=$('#bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100),G=new THREE.Group();S.add(G);
+  const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+  const tex=new THREE.CanvasTexture(t),N=520,all=[],pa=[],pk=[];
+  for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),th=i*2.39996,v=new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r).multiplyScalar(2.4*(.92+Math.random()*.16));all.push(v);(Math.random()<.07?pk:pa).push(v.x,v.y,v.z)}
+  const mk=(arr,col,sz)=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const m=new THREE.PointsMaterial({color:col,size:sz,map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});G.add(new THREE.Points(geo,m));return m};
+  mk(pa,0x8fd3ff,.1);const mP=mk(pk,0xff5c8a,.22);
+  const lp=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(all[i].distanceTo(all[j])<.42)lp.push(all[i].x,all[i].y,all[i].z,all[j].x,all[j].y,all[j].z);
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+  G.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8fd3ff,transparent:true,opacity:.17})));
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),new THREE.MeshBasicMaterial({color:0xff5c8a,wireframe:true,transparent:true,opacity:.25}));G.add(core);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.25,.007,8,180),new THREE.MeshBasicMaterial({color:0x8fd3ff,transparent:true,opacity:.4}));ring.rotation.x=1.25;G.add(ring);
+  const ring2=ring.clone();ring2.scale.setScalar(1.12);ring2.rotation.set(1.1,.5,0);ring2.material=ring.material.clone();ring2.material.color.set(0xff5c8a);ring2.material.opacity=.25;G.add(ring2);
+  let wide=true;
+  const size=()=>{const w=innerWidth,h=innerHeight;wide=w>820;R.setSize(w,h,false);C.aspect=w/h;C.position.z=wide?7:10;C.updateProjectionMatrix()};
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
+  let rx=.3,ry=0,last=scrollY,spin=0;const clock=new THREE.Clock();
+  const frame=()=>{
+    if(!document.hidden){
+      const tt=clock.getElapsedTime(),h=Math.min(scrollY/innerHeight,1),vel=scrollY-last;last=scrollY;
+      spin+=RM?0:.0016+Math.max(-.02,Math.min(.02,vel*.0006));
+      ry+=(spin+mouse.x*.6-ry)*.06;rx+=(.3+mouse.y*.4+scrollY*.0004-rx)*.06;
+      G.rotation.set(rx,ry,0);core.rotation.set(-tt*.2,tt*.3,0);ring.rotation.z=tt*.1;ring2.rotation.z=-tt*.07;
+      G.position.set(wide?2.6+.5*h:0,wide?0:-1.9+1.2*h,0);G.scale.setScalar(Math.max(.01,intro.v*(1-.3*h)));
+      cv.style.opacity=wide?1-.45*h:.6-.25*h;
+      mP.size=.22+.07*Math.sin(tt*3);
+      R.render(S,C);
+    }
+    if(!RM)requestAnimationFrame(frame);
+  };
+  frame();if(RM)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+}catch(e){console.warn('3D scene off',e)}}
+
+/* ---------- scroll animations ---------- */
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  if(!RM){
+    gsap.to(intro,{v:1,duration:2.4,ease:'expo.out',delay:.2});
+    gsap.from('.w>span',{yPercent:110,duration:1.2,ease:'power4.out',stagger:.14,delay:.15});
+    gsap.from('.hi',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.55});
+    $$('.rv').forEach(el=>gsap.from(el,{y:60,opacity:0,rotateX:-14,transformPerspective:900,transformOrigin:'50% 100%',duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+    $$('.tl li').forEach(el=>gsap.from(el,{x:-60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+    gsap.to('#fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 60%',scrub:true}});
+    $$('.sg').forEach(sg=>gsap.from(sg.querySelectorAll('.chip'),{scale:.5,opacity:0,y:14,duration:.5,ease:'back.out(2)',stagger:.04,scrollTrigger:{trigger:sg,start:'top 85%'}}));
+    $$('.st b').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),s=b.dataset.s||'',o={v:0};gsap.to(o,{v:n,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 92%'},onUpdate:()=>{b.textContent=o.v.toFixed(d)+s}})});
+    const mm=gsap.matchMedia();
+    mm.add('(min-width: 821px)',()=>{
+      document.documentElement.classList.add('h');
+      if(Math.max(...$$('.card').map(c=>c.offsetHeight))>innerHeight-40){document.documentElement.classList.remove('h');$$('.card').forEach(c=>gsap.from(c,{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%'}}));return}
+      const tr=$('#track'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+      const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#hwrap',pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true}});
+      $$('.card').forEach(c=>gsap.from(c,{rotateY:-35,z:-160,opacity:.25,transformPerspective:1200,transformOrigin:'0% 50%',ease:'none',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 100%',end:'left 60%',scrub:true}}));
+      return()=>document.documentElement.classList.remove('h');
+    });
+    mm.add('(max-width: 820px)',()=>{$$('.card').forEach(c=>gsap.from(c,{y:70,rotateX:-18,opacity:0,transformPerspective:900,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%'}}))});
+  }
+  if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
